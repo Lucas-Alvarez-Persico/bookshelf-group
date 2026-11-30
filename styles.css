@@ -658,7 +658,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 36px 28px 80px; }
 .shelf-books {
   display: flex;
   gap: 18px;
-  align-items: flex-end;
+  /* Las tapas se alinean arriba: un título largo baja hacia abajo en vez de levantar el libro. */
+  align-items: flex-start;
   flex-wrap: wrap;
   padding-bottom: 6px;
 }
@@ -677,7 +678,18 @@ main { max-width: 1100px; margin: 0 auto; padding: 36px 28px 80px; }
 .shelf-book .clickable-cover.placeholder:hover {
   transform: translateY(-8px) rotate(-1deg) scale(1.04);
 }
-.shelf-book .sb-title { font-size: 0.82rem; margin-top: 8px; color: var(--muted); }
+.shelf-book .sb-title {
+  font-size: 0.82rem;
+  line-height: 1.3;
+  margin-top: 8px;
+  color: var(--muted);
+  /* Siempre reserva 2 líneas (y corta en 2) para que todos los estantes midan lo mismo. */
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .shelf-book .sb-date { font-size: 0.72rem; color: var(--accent); }
 
 /* ---------- OVERLAY / MODAL ---------- */

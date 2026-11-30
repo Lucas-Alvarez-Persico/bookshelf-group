@@ -980,7 +980,7 @@ function renderHistory() {
         ${b.cover_url
           ? `<img class="clickable-cover" src="${b.cover_url}" alt="${escapeHtml(b.title)}" />`
           : `<div class="cover placeholder clickable-cover" style="width:120px;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;background:var(--bg-elevated);border-radius:4px;">📘</div>`}
-        <div class="sb-title">${escapeHtml(b.title)}</div>
+        <div class="sb-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</div>
         <div class="sb-date">${b.finished || ""}</div>`;
       const coverEl = item.querySelector(".clickable-cover");
       coverEl.addEventListener("click", () => openBookDetail(b, b.finished || null));
